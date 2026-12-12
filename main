@@ -1,0 +1,13 @@
+import streamlit as st
+
+st.title("Kathmandu Air Quality Checker")
+
+today_aqi = st.number_input("Enter today's AQI", min_value=0, max_value=500, value=120)
+predicted_aqi = today_aqi + 10  # placeholder for your real AI model prediction
+
+st.write(f"Estimated tomorrow's AQI: {predicted_aqi}")
+
+if predicted_aqi > 150:
+    st.warning("Stay inside / limit outdoor practice")
+else:
+    st.success("Safe for outdoor practice")
